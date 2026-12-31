@@ -1,0 +1,25 @@
+spring:
+  application:
+    name: url-shortener
+  config:
+    import: "optional:file:.env[.properties]"
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/url_shortener}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+
+springdoc:
+  api-docs:
+    version: openapi_3_0
+
+app:
+  jwt:
+    secret: ${JWT_SECRET}
+    ttl: ${JWT_TTL:1h}
+  links:
+    base-url: ${APP_BASE_URL:http://localhost:8080}
+    default-ttl: ${LINK_DEFAULT_TTL:30d}
